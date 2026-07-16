@@ -1,0 +1,1252 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🇭🇰 Hong Kong Elite Family Itinerary (4D3N)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --mtr-red: #D90429;      /* สีแดงรถไฟสายหลัก Tsuen Wan Line */
+            --mtr-blue: #1D3557;     /* สีน้ำเงินเข้มอ่าววิคตอเรีย */
+            --ferry-green: #0B5257;  /* สีเขียวหยกเรือ Star Ferry */
+            --hk-gold: #F5A623;      /* สีทองวัดหวังต้าเซียน */
+            --paper-bg: #FAF8F5;     /* สีครีมอุ่นกระดาษสไตล์วินเทจ */
+            --card-white: #FFFFFF;
+            --text-dark: #2B2D42;
+            --text-gray: #6C757D;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Prompt', sans-serif;
+        }
+
+        body {
+            background-color: var(--paper-bg);
+            color: var(--text-dark);
+            line-height: 1.6;
+            padding-bottom: 120px;
+        }
+
+        /* Hero / Header Section */
+        .hero {
+            background: linear-gradient(rgba(29, 53, 87, 0.85), rgba(29, 53, 87, 0.95)), 
+                        url('https://images.unsplash.com/photo-1506501180160-01eb1672084e?auto=format&fit=crop&w=1200&q=80') no-repeat center/cover;
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+            border-bottom: 6px solid var(--mtr-red);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            letter-spacing: 1px;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+        }
+
+        .hero p.subtitle {
+            font-size: 1.3rem;
+            font-weight: 300;
+            color: #F1FAEE;
+            margin-bottom: 25px;
+        }
+
+        .hero-badges {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero-badge {
+            background-color: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 8px 18px;
+            border-radius: 25px;
+            font-size: 0.95rem;
+            backdrop-filter: blur(8px);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Container and Structure */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .section-title {
+            color: var(--mtr-blue);
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin: 40px 0 25px 0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 3px solid var(--ferry-green);
+            padding-bottom: 8px;
+        }
+
+        .section-title::before {
+            content: '';
+            display: inline-block;
+            width: 12px;
+            height: 24px;
+            background-color: var(--mtr-red);
+            border-radius: 3px;
+        }
+
+        /* Day Navigation Switcher */
+        .day-switcher {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            background: #EAE5DD;
+            padding: 8px;
+            border-radius: 40px;
+        }
+
+        .day-btn {
+            background: none;
+            border: none;
+            padding: 10px 22px;
+            border-radius: 30px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            color: var(--text-dark);
+            transition: all 0.3s;
+        }
+
+        .day-btn.active, .day-btn:hover {
+            background-color: var(--mtr-red);
+            color: white;
+            box-shadow: 0 4px 10px rgba(217, 4, 41, 0.3);
+        }
+
+        /* Interactive Widgets Grid */
+        .widgets-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .widget-card {
+            background: var(--card-white);
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.04);
+            border-top: 5px solid var(--ferry-green);
+        }
+
+        .widget-card h3 {
+            color: var(--mtr-blue);
+            margin-bottom: 15px;
+            font-size: 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* MTR Subway-Style Timeline */
+        .timeline {
+            position: relative;
+            margin-top: 20px;
+        }
+
+        .day-container {
+            margin-bottom: 40px;
+            transition: opacity 0.3s;
+        }
+
+        .day-card {
+            background: var(--card-white);
+            border-radius: 20px;
+            box-shadow: 0 6px 25px rgba(0,0,0,0.05);
+            overflow: hidden;
+            border-left: 6px solid var(--mtr-red);
+        }
+
+        .day-header {
+            background: linear-gradient(90deg, var(--mtr-blue) 0%, #2A4D69 100%);
+            color: white;
+            padding: 20px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .day-header h2 {
+            font-size: 1.5rem;
+            color: var(--hk-gold);
+            font-weight: 700;
+        }
+
+        .day-header .meta-info {
+            font-size: 0.95rem;
+            background: rgba(255,255,255,0.15);
+            padding: 4px 12px;
+            border-radius: 15px;
+        }
+
+        .day-body {
+            padding: 30px;
+            position: relative;
+        }
+
+        /* Subway track effect on timeline */
+        .day-body::before {
+            content: '';
+            position: absolute;
+            left: 42px;
+            top: 40px;
+            bottom: 40px;
+            width: 5px;
+            background: repeating-linear-gradient(
+                180deg,
+                #ccc,
+                #ccc 10px,
+                #fff 10px,
+                #fff 20px
+            );
+            z-index: 1;
+        }
+
+        .time-slot {
+            display: flex;
+            position: relative;
+            margin-bottom: 35px;
+            z-index: 2;
+            padding-left: 45px;
+        }
+
+        .time-slot:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Subway station dot */
+        .time-slot::before {
+            content: '';
+            position: absolute;
+            left: 3px;
+            top: 5px;
+            width: 22px;
+            height: 22px;
+            background-color: white;
+            border: 5px solid var(--mtr-red);
+            border-radius: 50%;
+            z-index: 3;
+            box-shadow: 0 0 0 4px rgba(217, 4, 41, 0.15);
+            transition: all 0.3s;
+        }
+
+        /* Color-code different days just like MTR Lines */
+        #day1-card { border-left-color: #D90429; } /* Tsuen Wan Line Red */
+        #day2-card { border-left-color: #F5A623; } /* Tung Chung Line Orange */
+        #day3-card { border-left-color: #009688; } /* Island Line Green */
+        #day4-card { border-left-color: #0070C0; } /* East Rail Line Blue */
+
+        #day1-card .time-slot::before { border-color: #D90429; }
+        #day2-card .time-slot::before { border-color: #F5A623; }
+        #day3-card .time-slot::before { border-color: #009688; }
+        #day4-card .time-slot::before { border-color: #0070C0; }
+
+        .time-badge {
+            font-weight: 700;
+            color: var(--text-dark);
+            font-size: 1.05rem;
+            margin-right: 25px;
+            width: 85px;
+            flex-shrink: 0;
+            padding-top: 2px;
+        }
+
+        .activity-content {
+            flex-grow: 1;
+            background: #FAF9F6;
+            padding: 18px 22px;
+            border-radius: 12px;
+            border: 1px solid #EAE5DD;
+            position: relative;
+            transition: all 0.2s;
+        }
+
+        .activity-content:hover {
+            box-shadow: 0 5px 15px rgba(0,0,0,0.03);
+            background: white;
+        }
+
+        .activity-content strong {
+            font-size: 1.2rem;
+            color: var(--mtr-blue);
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        .activity-content p {
+            font-size: 0.95rem;
+            color: #4A4A4A;
+            margin-bottom: 12px;
+        }
+
+        /* Transport guide badge */
+        .transport-guide {
+            background-color: #E2ECE9;
+            color: var(--ferry-green);
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border-left: 4px solid var(--ferry-green);
+            width: 100%;
+            margin-top: 5px;
+        }
+
+        .meta-tags {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+
+        .meta-tag {
+            font-size: 0.8rem;
+            padding: 2px 10px;
+            border-radius: 12px;
+            font-weight: 500;
+        }
+        .tag-teen { background-color: #E8F0FE; color: #1A73E8; }
+        .tag-adult { background-color: #FFF4E5; color: #B06000; }
+        .tag-photo { background-color: #FCE8E6; color: #D93025; }
+        .tag-food { background-color: #E6F4EA; color: #137333; }
+
+        /* Editing Mode Styles */
+        .edit-mode .activity-content [contenteditable="true"] {
+            border-bottom: 2px dashed var(--mtr-red);
+            outline: none;
+            background: #FFFDF0;
+            padding: 2px 5px;
+        }
+
+        .delete-btn {
+            display: none;
+            position: absolute;
+            right: -10px;
+            top: -10px;
+            background: var(--mtr-red);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 28px;
+            height: 28px;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+            z-index: 10;
+        }
+
+        .edit-mode .delete-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Family Budget Tool */
+        .budget-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .budget-row label {
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+        .budget-row input {
+            width: 120px;
+            padding: 6px 10px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            text-align: right;
+            font-weight: 600;
+        }
+
+        .budget-total {
+            border-top: 2px dashed #EAE5DD;
+            margin-top: 15px;
+            padding-top: 15px;
+            text-align: right;
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--mtr-red);
+        }
+
+        /* Recommendations Cards Grid */
+        .recomm-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .recomm-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+            border-bottom: 4px solid var(--hk-gold);
+        }
+
+        /* Floating Action Buttons */
+        .fab-container {
+            position: fixed;
+            bottom: 35px;
+            right: 35px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            z-index: 1000;
+        }
+
+        .fab {
+            background-color: var(--mtr-red);
+            color: white;
+            border: none;
+            border-radius: 35px;
+            padding: 15px 25px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 6px 20px rgba(217, 4, 41, 0.35);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s;
+        }
+
+        .fab.edit {
+            background-color: var(--mtr-blue);
+            box-shadow: 0 6px 20px rgba(29, 53, 87, 0.35);
+        }
+
+        .fab.add {
+            background-color: #2A9D8F;
+            box-shadow: 0 6px 20px rgba(42, 157, 143, 0.35);
+        }
+
+        .fab:hover {
+            transform: translateY(-5px);
+            filter: brightness(1.1);
+        }
+
+        /* Modals */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.6);
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(4px);
+        }
+
+        .modal-content {
+            background-color: white;
+            padding: 35px;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 550px;
+            position: relative;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        .close-modal {
+            position: absolute;
+            right: 20px;
+            top: 20px;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: var(--text-gray);
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 500;
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            font-family: 'Prompt', sans-serif;
+            background-color: #FAF9F6;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 14px;
+            background: var(--mtr-red);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .ai-result-box {
+            margin-top: 20px;
+            padding: 20px;
+            background: #EAF2F8;
+            border-left: 5px solid var(--mtr-blue);
+            border-radius: 0 12px 12px 0;
+            display: none;
+            max-height: 250px;
+            overflow-y: auto;
+        }
+
+        /* Print Style rules */
+        @media print {
+            body { background: white; padding-bottom: 0; }
+            .hero { padding: 40px 10px; border-bottom: 3px solid var(--mtr-red); }
+            .fab-container, .day-switcher, .btn-reset, .widgets-grid { display: none !important; }
+            .day-card { border: 1px solid #ccc !important; box-shadow: none !important; margin-bottom: 30px; page-break-inside: avoid; }
+            .day-header { background: #eee !important; color: black !important; padding: 10px !important; }
+            .day-header h2 { color: black !important; }
+            .day-body::before { display: none; }
+            .time-slot { padding-left: 0; margin-bottom: 15px; flex-direction: column; }
+            .time-slot::before { display: none; }
+            .time-badge { width: auto; margin-bottom: 5px; }
+            .activity-content { background: white !important; border: none !important; padding: 0 !important; }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2rem; }
+            .time-slot { flex-direction: column; padding-left: 30px; }
+            .day-body::before { left: 12px; }
+            .time-slot::before { left: 3px; }
+            .time-badge { width: auto; margin-bottom: 8px; }
+            .fab-container { bottom: 20px; right: 20px; }
+            .fab { padding: 12px 18px; font-size: 0.9rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="hero">
+        <h1>🇭🇰 HONG KONG SENSATIONAL FAMILY TRIP</h1>
+        <p class="subtitle">แพลนท่องเที่ยวเพื่อวัยรุ่นสุดปังและผู้ใหญ่สุดแฮปปี้ (4 วัน 3 คืน)</p>
+        <div class="hero-badges">
+            <div class="hero-badge">📅 18 - 21 พฤศจิกายน</div>
+            <div class="hero-badge">👥 วัยรุ่น 2 คน + ผู้ใหญ่ 2 คน</div>
+            <div class="hero-badge">🌤️ อากาศพฤศจิกายน: 19°C - 24°C</div>
+            <div class="hero-badge">🚇 เน้นรถไฟ MTR และระบบขนส่งสาธารณะ</div>
+        </div>
+    </div>
+
+    <div class="container">
+
+        <div class="day-switcher">
+            <button class="day-btn active" onclick="filterDay('all')">📅 ดูแผนทั้งหมด</button>
+            <button class="day-btn" onclick="filterDay('day1')">Day 1 (ลงเครื่อง/วิคตอเรียอาร์ต)</button>
+            <button class="day-btn" onclick="filterDay('day2')">Day 2 (นองปิง/ไหว้พระสายมู)</button>
+            <button class="day-btn" onclick="filterDay('day3')">Day 3 (เกาะฮ่องกง/คาเฟ่/ถ่ายรูป)</button>
+            <button class="day-btn" onclick="filterDay('day4')">Day 4 (มงก๊ก/ช้อปปิ้ง/กลับไทย)</button>
+        </div>
+
+        <div class="widgets-grid">
+            <div class="widget-card">
+                <h3>💰 เครื่องคำนวณงบประมาณครอบครัว</h3>
+                <div class="budget-row">
+                    <label>ค่าตั๋วบิน/โรงแรม (ต่อคน):</label>
+                    <input type="number" id="bg-flight" value="12000" oninput="calculateBudget()">
+                </div>
+                <div class="budget-row">
+                    <label>ค่าอาหาร (ต่อคน / วัน):</label>
+                    <input type="number" id="bg-food" value="1500" oninput="calculateBudget()">
+                </div>
+                <div class="budget-row">
+                    <label>ค่ารถไฟ MTR/กระเช้า (ต่อคน):</label>
+                    <input type="number" id="bg-transit" value="2500" oninput="calculateBudget()">
+                </div>
+                <div class="budget-row">
+                    <label>เรทเงินฮ่องกง (THB ต่อ 1 HKD):</label>
+                    <input type="number" id="bg-rate" value="4.5" step="0.1" oninput="calculateBudget()">
+                </div>
+                <div class="budget-total" id="budget-output">
+                    รวมทั้งครอบครัว (4 คน): ~ 64,000 บาท
+                </div>
+            </div>
+
+            <div class="widget-card" style="border-top-color: var(--mtr-red);">
+                <h3>🎒 สิ่งที่ห้ามลืมเด็ดขาด!</h3>
+                <label style="display: block; margin-bottom: 8px;"><input type="checkbox" checked> ซื้อบัตร <strong>Octopus Card</strong> ออนไลน์ ล่วงหน้า</label>
+                <label style="display: block; margin-bottom: 8px;"><input type="checkbox" checked> ซื้อตั๋วกระเช้า <strong>Ngong Ping 360 Crystal Cabin</strong> ล่วงหน้า</label>
+                <label style="display: block; margin-bottom: 8px;"><input type="checkbox"> เตรียม **หัวแปลงปลั๊กไฟ 3 ขาแบน** (UK Type)</label>
+                <label style="display: block; margin-bottom: 8px;"><input type="checkbox"> รองเท้าผ้าใบใส่สบายที่สุด (เดินเฉลี่ยวันละ 15,000 ก้าว)</label>
+                <label style="display: block;"><input type="checkbox"> เสื้อคลุมแขนยาวบางๆ สำหรับอากาศเย็นตอนค่ำ</label>
+            </div>
+        </div>
+
+        <h2 class="section-title" style="margin-top: 50px;">
+            🗺️ แผนการเดินทางแบบคุ้มสุดฟิน
+            <button class="btn-reset" onclick="resetPlan()" style="margin-left: auto; font-size: 0.9rem; padding: 6px 15px; border-radius: 15px; border: 1px solid #ccc; cursor: pointer;">🔄 คืนค่าเริ่มต้น</button>
+        </h2>
+
+        <div class="timeline" id="timeline-container">
+            </div>
+
+        <h2 class="section-title">🌟 คู่มือสรุปของกิน ท่องเที่ยว และช้อปปิ้ง</h2>
+        <div class="recomm-grid">
+            <div class="recomm-card">
+                <h3 style="color: var(--ferry-green); margin-bottom: 10px;">🥟 ร้านอาหารพื้นเมืองแนะนำ</h3>
+                <ul style="list-style-type: none;">
+                    <li style="margin-bottom: 8px;">• <strong>Tim Ho Wan:</strong> สุดยอดติ่มซำระดับมิชลินที่ผู้ใหญ่ว้าว</li>
+                    <li style="margin-bottom: 8px;">• <strong>Australia Dairy Company:</strong> นมตุ๋นและอาหารเช้าสไตล์ฮ่องกงแท้ๆ</li>
+                    <li style="margin-bottom: 8px;">• <strong>Kam Wah Cafe:</strong> ร้านดังสำหรับขนมปังสับปะรดเนยสดเย็น</li>
+                    <li style="margin-bottom: 8px;">• <strong>Bakehouse:</strong> ทาร์ตไข่แป้งพายกรอบ ซื้อกลับไปฝากใครก็ประทับใจ</li>
+                </ul>
+            </div>
+            <div class="recomm-card" style="border-bottom-color: var(--mtr-red);">
+                <h3 style="color: var(--mtr-red); margin-bottom: 10px;">📸 แหล่งถ่ายรูปสุดปังของวัยรุ่น</h3>
+                <ul style="list-style-type: none;">
+                    <li style="margin-bottom: 8px;">• <strong>Monster Building:</strong> ตึกหน้าผาชุมชนสุดตระการตา (Yick Cheong)</li>
+                    <li style="margin-bottom: 8px;">• <strong>Tai Kwun & PMQ:</strong> สถานีตำรวจเก่าผสมดีไซน์ยุคใหม่ สวยเท่สไตล์คลาสสิก</li>
+                    <li style="margin-bottom: 8px;">• <strong>West Kowloon Art Park:</strong> นั่งชิลสนามหญ้า M+ ชมแสง Golden Hour</li>
+                    <li style="margin-bottom: 8px;">• <strong>Graham Street:</strong> สตรีทอาร์ทจุดเช็คอินไอจียอดฮิต</li>
+                </ul>
+            </div>
+            <div class="recomm-card" style="border-bottom-color: var(--mtr-blue);">
+                <h3 style="color: var(--mtr-blue); margin-bottom: 10px;">🎁 แหล่งช้อปปิ้งละลายทรัพย์</h3>
+                <ul style="list-style-type: none;">
+                    <li style="margin-bottom: 8px;">• <strong>Sneaker Street:</strong> สวรรค์คนรักรองเท้าผ้าใบและสตรีทแฟชั่น</li>
+                    <li style="margin-bottom: 8px;">• <strong>Citygate Outlets:</strong> แหล่งรวมสินค้าแบรนด์เนมลดราคาสุดคุ้ม</li>
+                    <li style="margin-bottom: 8px;">• <strong>K11 Musea & Harbour City:</strong> ห้างหรูริมอ่าววิคตอเรีย ของแบรนด์เนมเพียบ</li>
+                </ul>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="fab-container">
+        <button class="fab add" onclick="openModal('modal-add')">
+            ➕ เพิ่มแพลนเที่ยว
+        </button>
+        <button class="fab edit" id="btn-edit" onclick="toggleEditMode()">
+            ✏️ เปิดโหมดแก้ไข
+        </button>
+        <button class="fab" onclick="openModal('modal-ai')">
+            💡 ถาม AI ไกด์บุ๊ค
+        </button>
+    </div>
+
+    <div id="modal-add" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('modal-add')">&times;</span>
+            <h2>➕ แทรกกิจกรรมใหม่ในแผนการเดินทาง</h2>
+            <form onsubmit="addNewPlan(event)" style="margin-top: 15px;">
+                <div class="form-group">
+                    <label>เลือกวัน:</label>
+                    <select id="input-day" required>
+                        <option value="day1">Day 1</option>
+                        <option value="day2">Day 2</option>
+                        <option value="day3">Day 3</option>
+                        <option value="day4">Day 4</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>ช่วงเวลา (เช่น 14:30 น. - 16:00 น.):</label>
+                    <input type="text" id="input-time" placeholder="ระบุเวลาเดินทาง" required>
+                </div>
+                <div class="form-group">
+                    <label>ชื่อสถานที่หรือกิจกรรมหลัก:</label>
+                    <input type="text" id="input-title" placeholder="ใส่ชื่อหัวข้อกิจกรรมหลัก" required>
+                </div>
+                <div class="form-group">
+                    <label>รายละเอียด:</label>
+                    <textarea id="input-desc" placeholder="เช่น รายละเอียดเมนูอาหาร หรือสิ่งที่น่าสนใจ"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>🚇 คู่มือวิธีการเดินทาง (ละเอียด):</label>
+                    <input type="text" id="input-transit" placeholder="เช่น เดินเท้า 3 นาที หรือ นั่งรถไฟใต้ดิน MTR สายสีเขียว...">
+                </div>
+                <button type="submit" class="btn-submit">💾 เพิ่มเข้าสู่แพลนทริป</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="modal-ai" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('modal-ai')">&times;</span>
+            <h2>🤖 AI สมองกลแนะนำท่องเที่ยวฮ่องกง</h2>
+            <p style="margin-bottom: 15px; font-size: 0.9rem; color: #555;">
+                ระบุประเภทสิ่งที่อยากรู้เพื่อดูรายการสปอตเด็ดๆ:
+            </p>
+            <div class="form-group">
+                <input type="text" id="input-ai" placeholder="ลองพิมพ์: 'คาเฟ่', 'มูเตลู', 'ช้อปปิ้ง', 'ติ่มซำ', 'ตึกหน้าผา'...">
+            </div>
+            <button class="btn-submit" onclick="askAI()">🔍 ค้นหาแนวทางสถานที่แนะนำ</button>
+            
+            <div id="ai-result" class="ai-result-box"></div>
+        </div>
+    </div>
+
+    <script>
+        // --- 1. ข้อมูลอัปเดตตามกำหนดการใหม่ล่าสุด ---
+        const defaultData = `
+            <div class="day-container" id="day1">
+                <div class="day-card" id="day1-card">
+                    <div class="day-header">
+                        <h2>Day 1: แลนดิ้งฮ่องกง & ดื่มด่ำแสงสีย่านอ่าววิคตอเรีย</h2>
+                        <span class="meta-info">สนามบิน > Yau Ma Tei > Tsim Sha Tsui</span>
+                    </div>
+                    <div class="day-body" id="day1-body">
+                        <div class="time-slot">
+                            <button class="delete-btn" onclick="deleteSlot(this)">❌</button>
+                            <div class="time-badge">ช่วงบ่าย</div>
+                            <div class="activity-content">
+                                <strong>🛬 สนามบินฮ่องกง มุ่งหน้าสู่โรงแรม The Cityview</strong>
+                                <p>ผ่านตม. รับกระเป๋าเรียบร้อย นั่งรถบัสสาย A21 ชมวิวเมืองระหว่างทางเพื่อมุ่งหน้าเข้าสู่โรงแรม The Cityview - Chinese YMCA of Hong Kong เพื่อเช็คอินและเก็บสัมภาระ</p>
+                                <div class="transport-guide">🚌 นั่งรถบัสสาย A21 จากสนามบิน ลงป้าย Man Ming Lane, Nathan Road (ใกล้สถานี Yau Ma Tei)</div>
+                                <div class="meta-tags">
+                                    <span class="meta-tag tag-adult">#เดินทางสะดวก</span>
+                                    <span class="meta-tag tag-teen">#รถบัสสองชั้น</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="time-slot">
+                            <button class="delete-btn" onclick="deleteSlot(this)">❌</button>
+                            <div class="time-badge">15:00 น.</div>
+                            <div class="activity-content">
+                                <strong>🥛 เติมพลังมื้อแรก: Australia Dairy Company</strong>
+                                <p>จัดเต็มอาหารเช้าสไตล์ฮ่องกงที่ทานได้ทั้งวัน เมนูเด็ดคือไข่กวนเนื้อเนียนนุ่ม ขนมปังปิ้ง และพุดดิ้งนมตุ๋นแสนละมุน</p>
+                                <div class="transport-guide">🚇 นั่ง MTR จาก Yau Ma Tei ลงสถานี Jordan ทางออก C2</div>
+                                <div class="meta-tags">
+                                    <span class="meta-tag tag-food">#นมตุ๋นชื่อดัง</span>
+                                    <span class="meta-tag tag-adult">#ไข่กวนอร่อยมาก</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="time-slot">
+                            <button class="delete-btn" onclick="deleteSlot(this)">❌</button>
+                            <div class="time-badge">16:00 น.</div>
+                            <div class="activity-content">
+                                <strong>🛍️ เดินเล่นย่าน Tsim Sha Tsui & K11 Musea</strong>
+                                <p>มุ่งหน้าสู่ย่านจิมซาจุ่ย เดินชมห้างสรรพสินค้าสุดอาร์ต K11 Musea ที่โดดเด่นเรื่องงานสถาปัตยกรรมและการตกแต่งภายในที่หรูหรา แวะช้อปปิ้งและถ่ายรูปสวยๆ</p>
+                                <div class="transport-guide">🚶 เดินเลาะลงมาตามถนน Nathan Road หรือนั่ง MTR ลงสถานี Tsim Sha Tsui</div>
+                                <div class="meta-tags">
+                                    <span class="meta-tag tag-teen">#ห้างสุดอาร์ต</span>
+                                    <span class="meta-tag tag-photo">#มุมถ่ายรูปเพียบ</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="time-slot">
+                            <button class="delete-btn" onclick="deleteSlot(this)">❌</button>
+                            <div class="time-badge">17:00 น.</div>
+                            <div class="activity-content">
+                                <strong>🌟 Avenue of Stars & Harbour City</strong>
+                                <p>เดินรับลมริมอ่าววิคตอเรีย ถ่ายรูปคู่กับรอยมือซุปตาร์ฮ่องกง จากนั้นแวะ Harbour City ห้างสรรพสินค้าที่ใหญ่ที่สุดในฮ่องกง</p>
+                                <div class="transport-guide">🚶 เดินเลียบอ่าววิคตอเรียไปเรื่อยๆ ได้เลยครับ</div>
+                                <div class="meta-tags">
+                                    <span class="meta-tag tag-photo">#อ่าววิคตอเรีย</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="time-slot">
+                            <button class="delete-btn" onclick="deleteSlot(this)">❌</button>
+                            <div class="time-badge">18:00 น.</div>
+                            <div class="activity-content">
+                                <strong>🌇 ชมแสงเย็นสุดโรแมนติก: West Kowloon Art Park + M+ Lawn</strong>
+                                <p>ย้ายมาฝั่ง West Kowloon นั่งชิลบนลานหญ้ากว้าง (Golden Hour) ชมพระอาทิตย์ตกดินตัดกับเส้นขอบฟ้าและตึกระฟ้าของฝั่งเกาะฮ่องกง</p>
+                                <div class="transport-guide">🚇 นั่ง MTR ไปลงสถานี Kowloon ทางออก E4 หรือ E5 แล้วเดินเชื่อมไป West Kowloon Cultural District</div>
+                                <div class="meta-tags">
+                                    <span class="meta-tag tag-teen">#GoldenHour</span>
+                                    <span class="meta-tag tag-photo">#ชิลรับลมเย็น</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="time-slot">
+                            <button class="delete-btn" onclick="deleteSlot(this)">❌</button>
+                            <div class="time-badge">20:00 น.</div>
+                            <div class="activity-content">
+                                <strong>✨ ชมการแสดง Symphony of Lights</strong>
+                                <p>ชมการแสดงแสงสีเสียงสุดอลังการของตึกฝั่งฮ่องกงที่เต้นรำไปตามจังหวะดนตรี ปิดท้ายค่ำคืนแรกอย่างสมบูรณ์แบบ</p>
+                                <div class="transport-guide">🚶 ชมได้จากฝั่งริมน้ำ West Kowloon Promenade หรือย้อนกลับมาฝั่ง Tsim Sha Tsui ก็ได้ครับ</div>
+                                <div class="meta-tags">
+                                    <span class="meta-tag tag-adult">#โชว์แสงสีระดับโลก</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="day-container" id="day2">
+                <div class="day-card" id="day2-card">
+                    <div class="day-header">
+                        <h2>Day 2: นั่งกระเช้าพื้นใส & สายมูเต็มสูบขอพรสิ่งศักดิ์สิทธิ์</h2>
+                        <span class="meta-info">เกาะลันเตา > วัดหวังต้าเซียน > แชกงหมิว > ฮองฮำ</span>
+                    </div>
+                    <div class="day-body" id="day2-body">
+                        <div class="time-slot">
+                            <button class="delete-btn" onclick="deleteSlot(this)">❌</button>
+                            <div class="time-badge">08:00 น.</div>
+                            <div class="activity-content">
+                                <strong>🍞 อาหารเช้าสุดคลาสสิก: Kam Wah Cafe</strong>
+                                <p>ชิม 'โบโลเปา' ขนมปังสับปะรดอบร้อนๆ สอดไส้เนยสด กรอบนอกนุ่มใน ทานคู่กับชานมร้อนๆ เพื่อเติมพลังก่อนออกเดินทางไกล</p>
+                                <div class="transport-guide">🚇 นั่ง MTR ไปลงสถานี Prince Edward ทางออก B2 หรือ Mong Kok ทางออก B3 เดินต่ออีกนิด</div>
+                                <div class="meta-tags">
+                                    <span class="meta-tag tag-food">#โบโลเปาอันดับหนึ่ง</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="time-slot">
+                            <button class="delete-btn" onclick="deleteSlot(this)">❌</button>
+                            <div class="time-badge">09:30 น.</div>
+                            <div class="activity-content">
+                                <strong>🚡 กระเช้า Ngong Ping 360 (Crystal Cabin)</strong>
+                                <p>นั่งกระเช้าลอยฟ้าพื้นกระจกใสข้ามภูเขาและทะเล ชมวิวสนามบินและธรรมชาติแบบ 360 องศา วัยรุ่นชอบใจ ผู้ใหญ่ประทับใจวิว</p>
+                                <div class="transport-guide">🚇 นั่ง MTR สายสีส้ม ลงสุดสายที่สถานี Tung Chung ทางออก B</div>
+                                <div class="meta-tags">
+                                    <span class="meta-tag tag-teen">#กระเช้าพื้นใส</span>
+                                    <span class="meta-tag tag-photo">#วิวพาโนรามา</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="time-slot">
+                            <button class="delete-btn" onclick="deleteSlot(this)">❌</button>
+                            <div class="time-badge">10:15 น.</div>
+                            <div class="activity-content">
+                                <strong>🙏 พระใหญ่เทียนถาน, วัดโป่หลิน & Ngong Ping Village</strong>
+                                <p>เดินเล่นหมู่บ้านนองปิง แวะสักการะพระพุทธรูปเทียนถานขนาดมหึมาบนยอดเขา และเข้าชมความงามของอารามโป่หลิน ขอพรให้ครอบครัวร่มเย็น</p>
+                                <div class="transport-guide">🚶 ลงจากกระเช้าแล้วเดินตามทางหมู่บ้านนองปิงได้เลย</div>
+                                <div class="meta-tags">
+                                    <span class="meta-tag tag-adult">#ไหว้พระขอพร</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="time-slot">
+                            <button class="delete-btn" onclick="deleteSlot(this)">❌</button>
+                            <div class="time-badge">13:00 น.</div>
+                            <div class="activity-content">
+                                <strong>🛍️ ช้อปปิ้งของเซลล์: Citygate Outlets</strong>
+                                <p>นั่งกระเช้ากลับลงมา และแวะช้อปปิ้งแบรนด์เนมและรองเท้ากีฬาราคาพิเศษที่เอ้าท์เลทใหญ่ที่สุด แวะทานอาหารกลางวันที่นี่ (มีเวลา 45-60 นาที)</p>
+                                <div class="transport-guide">🚶 เดินเชื่อมจากสถานี MTR Tung Chung ได้เลย</div>
+                                <div class="meta-tags">
+                                    <span class="meta-tag tag-teen">#ช้อปปิ้งแบรนด์เนม</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="time-slot">
+                            <button class="delete-btn" onclick="deleteSlot(this)">❌</button>
+                            <div class="time-badge">15:00 น.</div>
+                            <div class="activity-content">
+                                <strong>🍀 สวนหนานเหลียน & สำนักนางชีชีหลิน (Nan Lian Garden)</strong>
+                                <p>เดินทางข้ามฝั่งกลับมายังตัวเมือง เดินชมสวนสวยสไตล์ราชวงศ์ถังที่เงียบสงบ ถ่ายรูปกับสถาปัตยกรรมไม้สีทองและบ่อปลาคาร์ฟ</p>
+                                <div class="transport-guide">🚇 นั่ง MTR จาก Tung Chung เปลี่ยนสายที่ Lai King ไปสายสีแดง และเปลี่ยนสายที่ Prince Edward ไปสายสีเขียว ลงสถานี Diamond Hill ทางออก C2</div>
+                                <div class="meta-tags">
+                                    <span class="meta-tag tag-adult">#สวนสไตล์เซน</span>
+                                    <span class="meta-tag tag-photo">#สวยสงบ</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="time-slot">
+                            <button class="delete-btn" onclick="deleteSlot(this)">❌</button>
+                            <div class="time-badge">16:30 น.</div>
+                            <div class="activity-content">
+                                <strong>🎡 หมุนกังหันนำโชค: วัดแชกงหมิว (Che Kung Temple)</strong>
+                                <p>สักการะท่านแชกง และหมุนกังหันนำโชค 3 รอบ เพื่อปัดเป่าสิ่งไม่ดีและพัดพาสิ่งดีๆ โชคลาภ เงินทอง เข้ามาในชีวิต</p>
+                                <div class="transport-guide">🚇 นั่ง MTR สายสีเขียวไปลง Kowloon Tong แล้วเปลี่ยนเป็นสายสีฟ้าอ่อน (East Rail) ไปเปลี่ยนสายที่ Tai Wai ลงสถานี Che Kung Temple ทางออก B</div>
+                                <div class="meta-tags">
+                                    <span class="meta-tag tag-adult">#กังหันแชกงหมิว</span>
+                                    <span class="meta-tag tag-teen">#มูเตลูโชคลาภ</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="time-slot">
+                            <button class="delete-btn" onclick="deleteSlot(this)">❌</button>
+                            <div class="time-badge">17:30 น.</div>
+                            <div class="activity-content">
+                                <strong>💰 ยืมเงินเทพเจ้า: วัดเจ้าแม่กวนอิม ฮองฮำ (Hung Hom)</strong>
+                                <p>ปิดท้ายทริปสายมูด้วยการไหว้ขอพรและทำพิธียืมเงินเจ้าแม่กวนอิม เพื่อเสริมความมั่งคั่ง ร่ำรวย และโชคลาภทางการเงิน</p>
+                                <div class="transport-guide">🚇 นั่ง MTR (Tuen Ma Line) ย้อนกลับมาลงสถานี Ho Man Tin ทางออก B1 เดินต่อประมาณ 10-15 นาที</div>
+                                <div class="meta-tags">
+                                    <span class="meta-tag tag-adult">#ยืมเงินเจ้าแม่กวนอิม</span>
+                                    <span class="meta-tag tag-adult">#สายมูห้ามพลาด</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="day-container" id="day3">
+                <div class="day-card" id="day3-card">
+                    <div class="day-header">
+                        <h2>Day 3: ฮอปปิ้งเกาะฮ่องกง ถ่ายรูปสตรีทอาร์ท & คาเฟ่เก๋ไก๋</h2>
+                        <span class="meta-info">Kennedy Town > Central > Quarry Bay > Wan Chai</span>
+                    </div>
+                    <div class="day-body" id="day3-body">
+                        <div class="time-slot">
+                            <button class="delete-btn" onclick="deleteSlot(this)">❌</button>
+                            <div class="time-badge">09:00 น.</div>
+                            <div class="activity-content">
+                                <strong>☕ เช้าชิลๆ ที่ Kennedy Town & คาเฟ่ % Arabica</strong>
+                                <p>เริ่มต้นวันที่ฝั่งฮ่องกงด้วยการจิบกาแฟที่ % Arabica สาขาริมทะเล ถ่ายรูปมุมมินิมอลที่มีพื้นหลังเป็นเรือและน้ำทะเลสวยงาม</p>
+                                <div class="transport-guide">🚇 นั่ง MTR สายสีน้ำเงินสุดสายที่สถานี Kennedy Town ทางออก C</div>
+                                <div class="meta-tags">
+                                    <span class="meta-tag tag-teen">#คาเฟ่ริมทะเล</span>
+                                    <span class="meta-tag tag-photo">#วัยรุ่นไอจี</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="time-slot">
+                            <button class="delete-btn" onclick="deleteSlot(this)">❌</button>
+                            <div class="time-badge">10:30 น.</div>
+                            <div class="activity-content">
+                                <strong>🚋 นั่ง Tram สุดคลาสสิกสู่ Sheung Wan, PMQ & Tai Kwun</strong>
+                                <p>นั่งรถราง 'Ding Ding' ชั้นสองเปิดหน้าต่างรับลมเข้าสู่ย่านศูนย์กลางศิลปะ เดินเล่น PMQ (อดีตแฟลตตำรวจที่กลายเป็นคอมมูนิตี้ศิลปิน) และ Tai Kwun (สถานีตำรวจและคุกเก่าสุดอลังการ)</p>
+                                <div class="transport-guide">🚋 นั่งรถราง Tram จาก Kennedy Town มาลงป้ายย่าน Sheung Wan หรือ Central แล้วเดินเท้าขึ้นเนิน</div>
+                                <div class="meta-tags">
+                                    <span class="meta-tag tag-photo">#สถาปัตยกรรมยุคเก่า</span>
+                                    <span class="meta-tag tag-adult">#นั่งรถรางชิลๆ</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="time-slot">
+                            <button class="delete-btn" onclick="deleteSlot(this)">❌</button>
+                            <div class="time-badge">12:30 น.</div>
+                            <div class="activity-content">
+                                <strong>🎨 Pottinger Street, Graham Street & Central Market</strong>
+                                <p>เดินถ่ายรูปสตรีทอาร์ทตึกสีรุ้งที่ Graham Street แวะถนนแผ่นหิน Pottinger และหาของอร่อยทานมื้อเที่ยงที่ Central Market โฉมใหม่</p>
+                                <div class="transport-guide">🚶 เดินลัดเลาะในย่าน Central ได้สบายๆ (พื้นที่เชื่อมต่อกัน)</div>
+                                <div class="meta-tags">
+                                    <span class="meta-tag tag-teen">#สตรีทอาร์ท</span>
+                                    <span class="meta-tag tag-food">#CentralMarket</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="time-slot">
+                            <button class="delete-btn" onclick="deleteSlot(this)">❌</button>
+                            <div class="time-badge">14:30 น.</div>
+                            <div class="activity-content">
+                                <strong>🏢 ลุยตึกทรานส์ฟอร์เมอร์ส: Monster Building (Yick Cheong Building)</strong>
+                                <p>ถ่ายรูปพิกัดฮิตระดับโลกกับกลุ่มตึกหน้าผาที่เรียงตัวกันอย่างหนาแน่น ซึมซับบรรยากาศดิบๆ สไตล์ฮ่องกงดั้งเดิม</p>
+                                <div class="transport-guide">🚇 นั่ง MTR สายสีน้ำเงินจาก Central ไปลงสถานี Quarry Bay ทางออก A เดินต่อ 5 นาที</div>
+                                <div class="meta-tags">
+                                    <span class="meta-tag tag-photo">#ตึกหน้าผา</span>
+                                    <span class="meta-tag tag-teen">#จุดถ่ายรูปทรานส์ฟอร์เมอร์ส</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="time-slot">
+                            <button class="delete-btn" onclick="deleteSlot(this)">❌</button>
+                            <div class="time-badge">16:00 น.</div>
+                            <div class="activity-content">
+                                <strong>🏮 Blue House, Lee Tung Avenue & ทาร์ตไข่ Bakehouse</strong>
+                                <p>ย้ายมาย่าน Wan Chai ถ่ายรูปตึกสีน้ำเงิน Blue House เดินเล่นถนนโคมไฟแดง Lee Tung Avenue สไตล์ยุโรป และต่อคิวซื้อทาร์ตไข่ซาวโดว์สุดอร่อยที่ Bakehouse</p>
+                                <div class="transport-guide">🚇 นั่ง MTR ย้อนกลับมาลงสถานี Wan Chai ทางออก A3</div>
+                                <div class="meta-tags">
+                                    <span class="meta-tag tag-food">#ทาร์ตไข่ชื่อดัง</span>
+                                    <span class="meta-tag tag-photo">#ถนนสไตล์ยุโรป</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="time-slot">
+                            <button class="delete-btn" onclick="deleteSlot(this)">❌</button>
+                            <div class="time-badge">17:30 น.</div>
+                            <div class="activity-content">
+                                <strong>⛴️ นั่งเรือ Star Ferry ชมพระอาทิตย์ตก & ช้อปของฝาก Tsim Sha Tsui</strong>
+                                <p>นั่งเรือข้ามฟากโบราณกลับฝั่งเกาลูน ดื่มด่ำกับวิวพระอาทิตย์ตกสะท้อนผิวน้ำอ่าววิคตอเรีย จากนั้นใช้เวลาช่วงค่ำซื้อของฝากและคุกกี้ที่ Tsim Sha Tsui</p>
+                                <div class="transport-guide">⛴️ นั่งเรือ Star Ferry จากท่าเรือ Wan Chai Pier ข้ามไป Tsim Sha Tsui</div>
+                                <div class="meta-tags">
+                                    <span class="meta-tag tag-adult">#เรือข้ามฟากคลาสสิก</span>
+                                    <span class="meta-tag tag-teen">#ซื้อของฝาก</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="day-container" id="day4">
+                <div class="day-card" id="day4-card">
+                    <div class="day-header">
+                        <h2>Day 4: เจาะลึกมงก๊ก ช้อปปิ้งสตรีทแวร์ & เดินทางกลับ</h2>
+                        <span class="meta-info">Mong Kok > สนามบิน</span>
+                    </div>
+                    <div class="day-body" id="day4-body">
+                        <div class="time-slot">
+                            <button class="delete-btn" onclick="deleteSlot(this)">❌</button>
+                            <div class="time-badge">09:00 น.</div>
+                            <div class="activity-content">
+                                <strong>🐠 ตื่นเช้าเดินตลาดปลาและดอกไม้: Goldfish Market & Flower Market</strong>
+                                <p>เดินรับบรรยากาศคึกคักยามเช้าของชาวฮ่องกง ชมปลาทองถุงที่แขวนเรียงรายและตลาดดอกไม้หลากสีสัน ถ่ายรูปสตรีทไลฟ์ได้ฟีลลิ่งมากๆ</p>
+                                <div class="transport-guide">🚇 นั่ง MTR ไปลงสถานี Prince Edward ทางออก B1 เดินทะลุถนนสายดอกไม้และตลาดปลา</div>
+                                <div class="meta-tags">
+                                    <span class="meta-tag tag-adult">#ตลาดเช้าฮ่องกง</span>
+                                    <span class="meta-tag tag-photo">#ปลาทองนำโชค</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="time-slot">
+                            <button class="delete-btn" onclick="deleteSlot(this)">❌</button>
+                            <div class="time-badge">11:00 น.</div>
+                            <div class="activity-content">
+                                <strong>🛍️ ตะลุยช้อปปิ้ง: Ladies Market, Sneaker Street & Langham Place</strong>
+                                <p>ได้เวลาวัยรุ่นละลายทรัพย์! เดินเลือกซื้อรองเท้าผ้าใบหายากที่ Sneaker Street ต่อราคาของที่ Ladies Market และหลบร้อนเข้าห้าง Langham Place ที่มีบันไดเลื่อนยาวทะลุชั้น</p>
+                                <div class="transport-guide">🚶 เดินลัดเลาะลงมาทางทิศใต้เข้าสู่ใจกลาง Mong Kok ได้เลย</div>
+                                <div class="meta-tags">
+                                    <span class="meta-tag tag-teen">#รองเท้าผ้าใบ</span>
+                                    <span class="meta-tag tag-adult">#ของฝากราคาถูก</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="time-slot">
+                            <button class="delete-btn" onclick="deleteSlot(this)">❌</button>
+                            <div class="time-badge">13:30 น.</div>
+                            <div class="activity-content">
+                                <strong>🥟 ติ่มซำทิ้งทวน: Tim Ho Wan (ทิมโฮวาน)</strong>
+                                <p>แวะทานซาลาเปาหมูแดงอบกรอบและติ่มซำระดับมิชลินสตาร์สาขาออริจินัล เป็นมื้อกลางวันสั่งลาฮ่องกงสุดแสนประทับใจ</p>
+                                <div class="transport-guide">🚶 สามารถแวะทาน Tim Ho Wan สาขาใกล้เคียงแถว Olympian City หรือกลับไปฝั่ง Yau Ma Tei/Sham Shui Po</div>
+                                <div class="meta-tags">
+                                    <span class="meta-tag tag-food">#ติ่มซำมิชลิน</span>
+                                    <span class="meta-tag tag-adult">#ผู้ใหญ่ถูกใจสิ่งนี้</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="time-slot">
+                            <button class="delete-btn" onclick="deleteSlot(this)">❌</button>
+                            <div class="time-badge">15:00 น.</div>
+                            <div class="activity-content">
+                                <strong>💼 กลับโรงแรมรับกระเป๋า & นั่งบัส A21 สู่สนามบิน</strong>
+                                <p>เดินทางกลับไปยังโรงแรม The Cityview เพื่อแพ็คของและรับสัมภาระ จากนั้นลากกระเป๋าไปขึ้นรถบัสสาย A21 เดินทางไปท่าอากาศยานนานาชาติฮ่องกง (HKIA)</p>
+                                <div class="transport-guide">🚌 ขึ้นรถบัส A21 ป้ายฝั่งตรงข้ามขามา แถวถนน Nathan Road มุ่งหน้าสู่สนามบิน</div>
+                                <div class="meta-tags">
+                                    <span class="meta-tag tag-adult">#เดินทางกลับ</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `;
+
+        // --- 2. ระบบ Save/Load (LocalStorage) ---
+        const container = document.getElementById('timeline-container');
+        
+        function loadPlan() {
+            const savedData = localStorage.getItem('hkFamilyTripPlan_v3');
+            if (savedData) {
+                container.innerHTML = savedData;
+            } else {
+                container.innerHTML = defaultData;
+            }
+            container.addEventListener('input', savePlan);
+            calculateBudget();
+        }
+
+        function savePlan() {
+            localStorage.setItem('hkFamilyTripPlan_v3', container.innerHTML);
+        }
+
+        function resetPlan() {
+            if (confirm('คุณต้องการรีเซ็ตข้อมูลการท่องเที่ยวให้กลับมาเป็นแผนเริ่มต้นที่ออกแบบไว้ใช่หรือไม่?')) {
+                localStorage.removeItem('hkFamilyTripPlan_v3');
+                loadPlan();
+                filterDay('all');
+            }
+        }
+
+        // --- 3. ระบบสลับกรองวัน (Day Switcher) ---
+        function filterDay(dayId) {
+            // ปรับสีปุ่ม Active
+            const buttons = document.querySelectorAll('.day-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            
+            // หาปุ่มที่คลิก
+            event.target.classList.add('active');
+
+            const days = document.querySelectorAll('.day-container');
+            days.forEach(day => {
+                if (dayId === 'all' || day.id === dayId) {
+                    day.style.display = 'block';
+                } else {
+                    day.style.display = 'none';
+                }
+            });
+        }
+
+        // --- 4. ระบบ Edit Mode (แก้ไขจริง) ---
+        let isEditMode = false;
+        function toggleEditMode() {
+            const btn = document.getElementById('btn-edit');
+            isEditMode = !isEditMode;
+            
+            if (isEditMode) {
+                container.classList.add('edit-mode');
+                btn.innerHTML = '💾 บันทึกการแก้ไขแพลน';
+                btn.style.backgroundColor = 'var(--ferry-green)';
+                document.querySelectorAll('.time-badge, .activity-content strong, .activity-content p, .transport-guide').forEach(el => {
+                    el.setAttribute('contenteditable', 'true');
+                });
+            } else {
+                container.classList.remove('edit-mode');
+                btn.innerHTML = '✏️ เปิดโหมดแก้ไข';
+                btn.style.backgroundColor = 'var(--mtr-blue)';
+                document.querySelectorAll('.time-badge, .activity-content strong, .activity-content p, .transport-guide').forEach(el => {
+                    el.setAttribute('contenteditable', 'false');
+                });
+                savePlan();
+                alert('เซฟการอัปเดตแพลนเรียบร้อยแล้ว!');
+            }
+        }
+
+        function deleteSlot(btnElement) {
+            if (confirm('ลบกิจกรรมที่เลือกออกจากตารางการท่องเที่ยวใช่หรือไม่?')) {
+                btnElement.parentElement.remove();
+                savePlan();
+            }
+        }
+
+        // --- 5. ระบบเพิ่มกิจกรรม (Add Plan Component) ---
+        function addNewPlan(e) {
+            e.preventDefault();
+            
+            const dayId = document.getElementById('input-day').value;
+            const time = document.getElementById('input-time').value;
+            const title = document.getElementById('input-title').value;
+            const desc = document.getElementById('input-desc').value;
+            const transit = document.getElementById('input-transit').value;
+
+            const htmlString = `
+                <div class="time-slot">
+                    <button class="delete-btn" onclick="deleteSlot(this)">❌</button>
+                    <div class="time-badge">${time}</div>
+                    <div class="activity-content">
+                        <strong>${title}</strong>
+                        <p>${desc}</p>
+                        ${transit ? `<div class="transport-guide">🚇 ${transit}</div>` : ''}
+                        <div class="meta-tags">
+                            <span class="meta-tag tag-teen">#แพลนเพิ่มเติม</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById(dayId + '-body').insertAdjacentHTML('beforeend', htmlString);
+            
+            e.target.reset();
+            closeModal('modal-add');
+            savePlan();
+            alert('เพิ่มแผนท่องเที่ยวเสร็จสิ้น!');
+            filterDay('all');
+        }
+
+        // --- 6. เครื่องคำนวณงบประมาณครอบครัว (Family Budget Calculator) ---
+        function calculateBudget() {
+            const flight = parseFloat(document.getElementById('bg-flight').value) || 0;
+            const food = parseFloat(document.getElementById('bg-food').value) || 0;
+            const transit = parseFloat(document.getElementById('bg-transit').value) || 0;
+            const rate = parseFloat(document.getElementById('bg-rate').value) || 4.5;
+
+            // ค่าอาหาร 4 วัน
+            const totalFood = food * 4;
+            const perPersonTHB = flight + totalFood + transit;
+            const totalFamilyTHB = perPersonTHB * 4;
+            const totalFamilyHKD = Math.round(totalFamilyTHB / rate);
+
+            document.getElementById('budget-output').innerHTML = `
+                รวมทั้งครอบครัว (4 คน): ~ ${totalFamilyTHB.toLocaleString()} บาท (ประมาณ ${totalFamilyHKD.toLocaleString()} HKD)
+            `;
+        }
+
+        // --- 7. ระบบ AI Guide ที่ตอบคำถามแม่นยำยิ่งขึ้น ---
+        function askAI() {
+            const query = document.getElementById('input-ai').value.trim().toLowerCase();
+            const resultBox = document.getElementById('ai-result');
+            let text = "";
+
+            if (!query) {
+                text = "💬 กรุณากรอกคีย์เวิร์ดที่ต้องการเพื่อค้นหาข้อมูลครับ";
+            } else if (query.includes('คาเฟ่') || query.includes('ขนม') || query.includes('กาแฟ') || query.includes('เค้ก')) {
+                text = `☕ <strong>AI แนะนำพิกัดคาเฟ่ไอจีสปอตยอดนิยม:</strong><br>
+                        • <strong>% Arabica (Kennedy Town):</strong> คาเฟ่ริมทะเลริมถนนเก๋ๆ มองเห็นวิวเรือเดินสมุทรข้ามเกาะ วัยรุ่นต้องชอบ<br>
+                        • <strong>NOC Coffee Co. (Sai Ying Pun):</strong> มินิมอลเรียบหรูสไตล์ลอฟท์ กาแฟดริปยอดเยี่ยมมาก<br>
+                        • <strong>Halfway Coffee (Sheung Wan):</strong> จุดเด่นคือการใช้ถ้วยกระเบื้องฮ่องกงลายโบราณใส่เครื่องดื่มโมเดิร์น ถ่ายรูปคลาสสิกมากครับ`;
+            } else if (query.includes('มู') || query.includes('วัด') || query.includes('ไหว้พระ') || query.includes('สายมู')) {
+                text = `🔮 <strong>AI แนะนำวัดศักดิ์สิทธิ์สายมูเตลูเพิ่มเติม:</strong><br>
+                        • <strong>วัดเจ้าแม่กวนอิม ฮองฮำ (Hung Hom Kwun Yam Temple):</strong> พิธี "ยืมเงินเจ้าแม่กวนอิม" เพื่อเปิดทางโชคลาภการเงิน ร่ำรวยมั่งคั่ง ผู้ใหญ่ประทับใจเป็นที่สุด<br>
+                        • <strong>วัดหม่านโหมว (Man Mo Temple):</strong> ไหว้ขอพรด้านการเรียน/การสอบของบุตรหลาน มีธูปเกลียวแขวนเพดานสวยแปลกตาและเปี่ยมไปด้วยมนต์ขลัง ถ่ายภาพสวยมากครับ`;
+            } else if (query.includes('ช้อป') || query.includes('รองเท้า') || query.includes('เสื้อผ้า') || query.includes('ของฝาก')) {
+                text = `🛍️ <strong>AI แนะนำพิกัดช้อปปิ้งสตรีทแวร์และของดี:</strong><br>
+                        • <strong>Sneaker Street (Fa Yuen Street):</strong> ซอยแหล่งรวมร้านรองเท้ากีฬาแบรนด์ดังระดับโลก มีรุ่น Limited ยอดฮิตที่วัยรุ่นตามหาแน่นอน<br>
+                        • <strong>K11 Musea (Tsim Sha Tsui):</strong> ห้างสรรพสินค้าดีไซน์หรูหราอัจฉริยะริมน้ำ เดินตากแอร์เย็นสบาย สวยงามตระการตา มีร้านแฟชั่นแบรนด์เนมชั้นนำและงานนิทรรศการศิลปะเพียบครับ`;
+            } else if (query.includes('ติ่มซำ') || query.includes('บะหมี่') || query.includes('อาหาร') || query.includes('ของอร่อย') || query.includes('หมาก')) {
+                text = `🍜 <strong>AI ชี้เป้าเมนูดังระดับมิชลินท้องถิ่น:</strong><br>
+                        • <strong>Kwan Kee Bamboo Noodle (Cheung Sha Wan):</strong> บะหมี่ไข่โฮมเมดที่นวดด้วยไม้ไผ่ขนาดใหญ่ เส้นเล็กเรียว กรอบเด้ง แนะนำเกี๊ยวกุ้งแบนสุดอร่อย<br>
+                        • <strong>Yee Shun Milk Company (Causeway Bay):</strong> นมตุ๋นสองชั้นร้อนและเย็น หวานน้อย ชุ่มคอ สดชื่น เหมาะกับการนั่งพักทานหลังเดินช้อปปิ้งครับ`;
+            } else if (query.includes('ตึก') || query.includes('รูป') || query.includes('ถ่ายภาพ') || query.includes('ไอจี')) {
+                text = `📸 <strong>AI ชี้เป้าแลนด์มาร์กถ่ายภาพสตรีทอาร์ทและมุมตึกชิคๆ:</strong><br>
+                        • <strong>Graham Street Mural (Central):</strong> ภาพวาดฝาผนังตึกเก่าสีรุ้งอันโด่งดัง แสดงภาพทาวน์เฮ้าส์โบราณฮ่องกง วัยรุ่นต้องไปโพสท่าเช็คอิน<br>
+                        • <strong>Lok Wah South Estate:</strong> จุดถ่ายรูปดาดฟ้าที่จอดรถที่มีโครงคอนกรีตวงกลมซ้อนเรียงกันเหมือนประตูข้ามมิติ ถ่ายรูปเก๋ล้ำมากครับ`;
+            } else {
+                text = `💡 <strong>AI แนะนำภาพรวมครอบครัว:</strong><br>
+                        แนะนำพาทั้งครอบครัวไปนั่ง <strong>เรือข้ามฟากโบราณ Star Ferry</strong> จากจิมซาจุ่ยข้ามไปฝั่งเซ็นทรัล ยามเย็นราคาตั๋วเพียงสิบกว่าบาท แต่เห็นวิวตึกสวยหรูที่สุด คุ้มค่าและเดินทางง่ายมากครับ!`;
+            }
+
+            resultBox.innerHTML = text;
+            resultBox.style.display = 'block';
+        }
+
+        // --- 8. ฟังก์ชันควบคุม Modal ---
+        function openModal(id) {
+            document.getElementById(id).style.display = 'flex';
+        }
+        function closeModal(id) {
+            document.getElementById(id).style.display = 'none';
+            if (id === 'modal-ai') {
+                document.getElementById('ai-result').style.display = 'none';
+                document.getElementById('input-ai').value = '';
+            }
+        }
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.style.display = "none";
+            }
+        }
+
+        // สั่งโหลดหน้าเว็บให้ทำงาน
+        window.onload = loadPlan;
+    </script>
+</body>
+</html>
